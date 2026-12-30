@@ -117,10 +117,19 @@
           else if (/掲示|貼付|展開|設置/.test(inst)) boxClass = "inst-display";
           else if (/保管|保存|回収/.test(inst)) boxClass = "inst-keep";
 
+          const metaHtml = (data.sizeForm || data.dept)
+            ? `<div style="font-size:13px; color:#555; margin-bottom:10px;">
+                 ${data.sizeForm ? `📐 ${data.sizeForm}` : ""}
+                 ${(data.sizeForm && data.dept) ? " ／ " : ""}
+                 ${data.dept ? `🏢 ${data.dept}` : ""}
+               </div>`
+            : "";
+
           resultArea.innerHTML = `
             <div class="card">
               <div class="item-code">管理番号: ${data.code}</div>
               <div class="item-title">${data.title}</div>
+              ${metaHtml}
               <div class="instruction-box ${boxClass}">${inst}</div>
               ${data.note ? `<div class="item-note">📝 ${data.note}</div>` : ""}
             </div>
