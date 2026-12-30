@@ -95,7 +95,7 @@
       if (!file) return;
 
       const resultArea = document.getElementById("result-area");
-      resultArea.innerHTML = `<div class="card" style="font-weight:bold; color:#007aff;">⏳ AIが見本画像と照合中です...（約3〜5秒）</div>`;
+      resultArea.innerHTML = `<div class="card" style="font-weight:bold; color:#007aff;">⏳ AIが見本画像と照合中です...（数秒〜数十秒）</div>`;
 
       const reader = new FileReader();
       reader.onload = function(e) {
